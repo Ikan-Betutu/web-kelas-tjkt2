@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XII TJKT 2 - SMKS Mutiara Ilmu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <div class="login-logo">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1 class="login-title">XII TJKT 2</h1>
+            <p class="login-subtitle">SMKS Mutiara Ilmu</p>
+            
+            <form class="login-form" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <select class="login-input" id="loginRole" onchange="toggleLoginFields()" style="padding-left: 3rem; cursor: pointer;">
+                        <option value="">-- Pilih Role --</option>
+                        <option value="walikelas">👨‍🏫 Wali Kelas</option>
+                        <option value="siswa">👨‍🎓 Siswa</option>
+                    </select>
+                </div>
+                
+                <div class="input-group" id="passwordGroup" style="display: none;">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" class="login-input" id="loginPassword" placeholder="Masukkan password">
+                </div>
+                
+                <div class="input-group" id="siswaGroup" style="display: none;">
+                    <i class="fas fa-user-graduate"></i>
+                    <select class="login-input" id="loginSiswa" style="padding-left: 3rem;">
+                        <option value="">-- Pilih Nama --</option>
+                    </select>
+                </div>
+
+                <div class="error-message" id="loginError">Password salah!</div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> Masuk
+                </button>
+            </form>
+            
+            <div class="login-hint" onclick="showAdminModal()" style="cursor: pointer;">
+    <i class="fas fa-lock"></i> 
+    <strong>Admin Login</strong> (Klik disini)
+</div>
+        </div>
+    </div>
+
+    <!-- Hidden Admin Login Modal -->
+    <div class="modal-overlay" id="adminModal" style="display: none;">
+        <div class="modal" style="max-width: 400px;">
+            <div class="modal-header">
+                <h3 class="modal-title">🔐 Admin Login</h3>
+                <button class="modal-close" onclick="closeAdminModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-input" id="adminUsername" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="adminPassword" required>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-lock"></i> Login Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="main-app" id="mainApp">
+        <!-- Background -->
+        <div class="bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <a href="#" class="logo" onclick="showPage('dashboard')">
+                    <div class="logo-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span>XII TJKT 2</span>
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a onclick="showPage('dashboard')" class="nav-item active" data-page="dashboard"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a onclick="showPage('jadwal')" class="nav-item" data-page="jadwal"><i class="fas fa-calendar-alt"></i> Jadwal</a></li>
+                    <li><a onclick="showPage('piket')" class="nav-item" data-page="piket"><i class="fas fa-broom"></i> Piket</a></li>
+                    <li><a onclick="showPage('siswa')" class="nav-item" data-page="siswa"><i class="fas fa-users"></i> Siswa</a></li>
+                    <li><a onclick="showPage('tugas')" class="nav-item" data-page="tugas"><i class="fas fa-tasks"></i> Tugas</a></li>
+                    <li><a onclick="showPage('menfes')" class="nav-item" data-page="menfes"><i class="fas fa-heart"></i> Menfes</a></li>
+                </ul>
+
+                <div class="user-menu">
+                    <div class="user-avatar" onclick="toggleDropdown()">
+                        <i class="fas fa-user"></i>
+                        <div class="dropdown-menu" id="userDropdown">
+                            <div class="dropdown-item" onclick="showPage('profile')">
+                                <i class="fas fa-id-card"></i> Profil
+                            </div>
+                            <div class="dropdown-item" onclick="logout()">
+                                <i class="fas fa-sign-out-alt"></i> Keluar
+                            </div>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Container -->
+        <div class="main-container">
+            <!-- Dashboard Page -->
+            <div class="page-section active" id="dashboardPage">
+                <div class="welcome-section">
+                    <div class="welcome-content">
+                        <div class="welcome-header">
+                            <div class="welcome-text">
+                                <div class="school-name">SMKS Mutiara Ilmu</div>
+                                <h1>Selamat Datang, <span id="userName">Admin</span>! 👋</h1>
+                                <p id="welcomeText">Semangat belajar hari ini!</p>
+                            </div>
+                            <div class="date-badge">
+                                <div class="day" id="currentDay">--</div>
+                                <div class="month" id="currentMonth">--</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="totalSiswa">0</div>
+                                <div class="stat-label">Total Siswa</div>
+                            </div>
+                            <div class="stat-icon blue">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="totalPiket">0</div>
+                                <div class="stat-label">Petugas Piket Hari Ini</div>
+                            </div>
+                            <div class="stat-icon blue">
+                                <i class="fas fa-broom"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="totalTugas">0</div>
+                                <div class="stat-label">Tugas Aktif</div>
+                            </div>
+                            <div class="stat-icon blue">
+                                <i class="fas fa-clipboard-list"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <div>
+                                <div class="stat-value" id="totalMenfes">0</div>
+                                <div class="stat-label">Menfes</div>
+                            </div>
+                            <div class="stat-icon blue">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jadwal Page -->
+            <div class="page-section" id="jadwalPage">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-calendar-alt"></i>
+                            Jadwal Pelajaran
+                        </h2>
+                    </div>
+                    <div class="schedule-day-tabs" id="dayTabs"></div>
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Jam Ke</th>
+                                    <th>Waktu</th>
+                                    <th>Mata Pelajaran</th>
+                                    <th>Guru Pengampu</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jadwalTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Piket Page -->
+            <div class="page-section" id="piketPage">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-broom"></i>
+                            Jadwal Piket
+                        </h2>
+                        <button class="btn-primary admin-only" onclick="openPiketModal()">
+                            <i class="fas fa-plus"></i> Tambah Petugas
+                        </button>
+                    </div>
+                    
+                    <div class="schedule-day-tabs" id="piketDayTabs"></div>
+
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" id="searchPiket" placeholder="Cari petugas piket..." onkeyup="filterPiket()">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Nama</th>
+                                    <th>Hari</th>
+                                    <th class="admin-only">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="piketTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Siswa Page -->
+            <div class="page-section" id="siswaPage">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-users"></i>
+                            Daftar Siswa
+                        </h2>
+                        <button class="btn-primary admin-only" onclick="openSiswaModal()">
+                            <i class="fas fa-plus"></i> Tambah Siswa
+                        </button>
+                    </div>
+
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" class="search-input" id="searchSiswa" placeholder="Cari nama atau NIS siswa..." onkeyup="filterSiswa()">
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>NIS</th>
+                                    <th>Nama Lengkap</th>
+                                    <th>Jenis Kelamin</th>
+                                    <th>No. HP</th>
+                                    <th class="admin-only">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="siswaTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tugas Page -->
+            <div class="page-section" id="tugasPage">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-tasks"></i>
+                            Tugas & PR
+                        </h2>
+                        <button class="btn-primary admin-only" onclick="openTugasModal()">
+                            <i class="fas fa-plus"></i> Tambah Tugas
+                        </button>
+                    </div>
+
+                    <div id="tugasContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem;"></div>
+                </div>
+            </div>
+
+            <!-- Menfes Page -->
+            <div class="page-section" id="menfesPage">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2 class="section-title">
+                            <i class="fas fa-heart"></i>
+                            Menfes (Menfess) 💌
+                        </h2>
+                    </div>
+
+                    <div style="background: var(--gray-50); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem;">
+                        <div class="form-group">
+                            <label class="form-label">Dari (Boleh anonim)</label>
+                            <input type="text" class="form-input" id="menfesFrom" placeholder="Nama kamu atau kosongkan untuk anonim">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Untuk</label>
+                            <input type="text" class="form-input" id="menfesTo" placeholder="Nama teman yang dituju" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Pesan</label>
+                            <textarea class="form-input" id="menfesMessage" rows="3" placeholder="Tulis pesan rahasiamu di sini..." required></textarea>
+                        </div>
+                        <button class="btn-primary" onclick="sendMenfes()" style="width: 100%; justify-content: center;">
+                            <i class="fas fa-paper-plane"></i> Kirim Menfes
+                        </button>
+                    </div>
+
+                    <div id="menfesContainer" style="display: flex; flex-direction: column; gap: 1rem;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Tambah/Edit Piket -->
+    <div class="modal-overlay" id="piketModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="piketModalTitle">Tambah Petugas Piket</h3>
+                <button class="modal-close" onclick="closeModal('piketModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="savePiket(event)">
+                <input type="hidden" id="piketId">
+                <div class="form-group">
+                    <label class="form-label">Nama Petugas</label>
+                    <input type="text" class="form-input" id="piketNama" required placeholder="Masukkan nama lengkap">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Hari</label>
+                    <select class="form-select" id="piketHari" required>
+                        <option value="">Pilih Hari</option>
+                        <option value="Senin">Senin</option>
+                        <option value="Selasa">Selasa</option>
+                        <option value="Rabu">Rabu</option>
+                        <option value="Kamis">Kamis</option>
+                        <option value="Jumat">Jumat</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('piketModal')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Tambah/Edit Siswa -->
+    <div class="modal-overlay" id="siswaModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="siswaModalTitle">Tambah Siswa</h3>
+                <button class="modal-close" onclick="closeModal('siswaModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="saveSiswa(event)">
+                <input type="hidden" id="siswaId">
+                <div class="form-group">
+                    <label class="form-label">NIS</label>
+                    <input type="text" class="form-input" id="siswaNis" required placeholder="Nomor Induk Siswa">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Nama Lengkap</label>
+                    <input type="text" class="form-input" id="siswaNama" required placeholder="Nama lengkap siswa">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Jenis Kelamin</label>
+                    <select class="form-select" id="siswaGender" required>
+                        <option value="">Pilih</option>
+                        <option value="Laki-laki">Laki-laki</option>
+                        <option value="Perempuan">Perempuan</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">No. HP (Opsional)</label>
+                    <input type="text" class="form-input" id="siswaHp" placeholder="Nomor HP/WA">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('siswaModal')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Tambah/Edit Tugas -->
+    <div class="modal-overlay" id="tugasModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="tugasModalTitle">Tambah Tugas</h3>
+                <button class="modal-close" onclick="closeModal('tugasModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form onsubmit="saveTugas(event)">
+                <input type="hidden" id="tugasId">
+                <div class="form-group">
+                    <label class="form-label">Mata Pelajaran</label>
+                    <input type="text" class="form-input" id="tugasMapel" required placeholder="Contoh: Konsentrasi Keahlian">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Judul Tugas</label>
+                    <input type="text" class="form-input" id="tugasJudul" required placeholder="Judul tugas">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Deskripsi</label>
+                    <textarea class="form-input" id="tugasDeskripsi" rows="3" placeholder="Deskripsi tugas..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Deadline</label>
+                    <input type="text" class="form-input" id="tugasDeadline" placeholder="Contoh: 3 hari lagi">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('tugasModal')">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-icon">
+            <i class="fas fa-check"></i>
+        </div>
+        <div>
+            <div style="font-weight: 700;" id="toastTitle">Berhasil!</div>
+            <div style="font-size: 0.875rem; color: var(--gray-600);" id="toastMessage">Data berhasil disimpan</div>
+        </div>
+    </div>
+
+    <script src="file.js"></script>
+</body>
+</html>
